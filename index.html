@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lectio Divina 27</title>
+<meta name="claude:search" content="Ein Bibelleseplan für das Jahr 2027, der nur das Matthäusevangelium Abschnitt für Abschnitt durchgeht. Jeder Tag zeigt den Bibeltext (Elberfelder 1905) und ist als Lectio divina aufgebaut: Lesen, Nachsinnen, Beten, Verweilen und Tun, mit einer Frage zum Text und Feldern für eigene Notizen. Eine Jahresübersicht in Kalenderform zeigt den Fortschritt; Das Evangelium wird im Jahr dreimal gelesen, die Lesetage pro Woche lassen sich einstellen; Jahresübersicht, Gesamtplan und Fortschritt sind aufklappbar, und während der Übung kann ruhige Hintergrundmusik laufen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lectio Divina">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#0d0d0d);--card:light-dark(#fff,#1c1c1e);
+--fill:light-dark(#e8e8ed,#2c2c2e);--cell:light-dark(#d2d2d7,#3a3a3c);
+--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);
+--blue:light-dark(#0071e3,#2997ff);--navbg:light-dark(rgba(255,255,255,.8),rgba(22,22,23,.8))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em}
+button,select,input,textarea{font:inherit;font-size:16px;letter-spacing:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.in{max-width:980px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+.bar{position:sticky;top:0;z-index:5;background:var(--navbg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.brand{font-size:19px;font-weight:600;margin:0}
+.nav{display:flex;align-items:center;gap:2px}
+.nav button{border:0;background:none;min-height:44px;min-width:44px;padding:0 10px;border-radius:980px;color:var(--blue);font-size:15px}
+.nav button[aria-label]{font-size:26px;line-height:1;padding:0}
+.nav button:hover{background:var(--fill)}
+.hero{text-align:center;padding:clamp(48px,8vw,88px) 0 clamp(28px,4vw,44px)}
+.date{color:var(--mute);font-size:17px;margin:0}
+.ref{font-size:clamp(44px,8vw,80px);line-height:1.05;letter-spacing:-.035em;margin-top:8px}
+.ttl{font-size:clamp(21px,2.6vw,28px);font-weight:600;color:var(--mute);margin:10px 0 0;letter-spacing:-.02em}
+.note{font-size:14px;color:var(--mute);margin:.5em 0 0}
+.bible{max-width:680px;margin:0 auto;font-size:21px;line-height:1.62;letter-spacing:-.01em}
+.bible p{margin:0 0 .8em}
+.bible sup{font-size:11px;font-weight:600;color:var(--mute);margin-right:4px;vertical-align:.7em;line-height:0}
+.bible .kap{font-size:14px;font-weight:600;color:var(--mute);margin:1.2em 0 .3em}
+.player{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;max-width:680px;margin:28px auto 0}
+.player label{display:flex;align-items:center}
+#play{border:0;border-radius:980px;background:var(--blue);color:#fff;min-height:44px;padding:0 22px;font-weight:500}
+#play.on{background:var(--ink);color:var(--bg)}
+.player select,.set select{appearance:none;-webkit-appearance:none;border:0;border-radius:980px;background:var(--fill);min-height:44px;padding:0 36px 0 18px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.player input[type=range]{width:120px;min-height:44px;accent-color:var(--blue)}
+.player .note{flex-basis:100%;text-align:center;margin:0}.player .note:empty{display:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:980px;background:var(--fill);padding:0 18px;cursor:pointer}
+.btn[hidden]{display:none}
+.btn:focus-within{outline:3px solid var(--blue)}
+.steps{margin:clamp(48px,7vw,80px) calc(50% - 50vw) 0;padding:clamp(48px,7vw,80px) 0;background:var(--alt)}
+.steps h2{font-size:clamp(32px,5vw,48px);text-align:center;margin-bottom:clamp(24px,4vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border-radius:18px;padding:28px}
+.card.wide{grid-column:span 2}
+.two .card.wide{grid-column:1/-1}
+@media(max-width:760px){.grid,.grid.two{grid-template-columns:minmax(0,1fr)}.card.wide{grid-column:auto}}
+.card .k{font-size:14px;font-weight:600;color:var(--mute);margin:0}
+.card h3{font-size:28px;margin:2px 0 10px}
+.card p{margin:0}
+.q{font-size:clamp(24px,3.2vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.025em;margin:0 0 12px!important}
+.sub{color:var(--mute)}
+.week{margin:12px 0 0;padding:0;list-style:none}
+.week li{padding:8px 0;border-top:1px solid var(--line)}
+.week b{display:block;font-size:15px;font-weight:600}
+.journal{max-width:680px;margin:0 auto;padding:clamp(48px,7vw,80px) 0;display:grid;gap:16px}
+.journal h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:8px}
+.journal label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+.journal input,.journal textarea{width:100%;border:0;border-radius:12px;background:var(--alt);color:var(--ink);padding:12px 16px;font-size:17px}
+.journal input{min-height:48px}
+.journal textarea{min-height:110px;resize:vertical}
+.done{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:10px;color:var(--ink)!important;font-size:17px!important;font-weight:500!important;margin-top:6px}
+.done input{width:22px;height:22px;accent-color:var(--blue)}
+.share{text-align:center;margin-top:4px}
+#cpy,#copyall{border:0;border-radius:980px;background:var(--fill);min-height:44px;padding:0 20px;font-weight:500;color:var(--blue)}
+#copyall{color:inherit}
+.more{background:var(--alt);padding:clamp(40px,6vw,64px) 0}
+.tabs{display:grid;gap:12px;max-width:820px;margin:0 auto}
+.tab{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:60px;padding:0 22px;font-size:19px;font-weight:600;text-align:left;color:var(--ink)}
+.tab::after{content:"";width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);margin:-4px 4px 0 12px}
+.tab[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+.tab:hover{border-color:var(--blue)}
+.panel{margin-top:0;background:var(--card);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.panel[hidden]{display:none}
+.panel>p{margin:0;color:var(--mute)}
+.set{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.set label{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.year{margin-top:24px;display:grid;gap:3px}
+.row{display:grid;grid-template-columns:2.6em repeat(31,minmax(0,1fr));gap:3px;align-items:center}
+.row b{font-size:12px;font-weight:500;color:var(--mute)}
+.c{aspect-ratio:1;border-radius:4px;background:var(--cell);border:0;padding:0;min-height:0;cursor:pointer}
+.c.r{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.c.d{background:var(--blue)}
+.c.t{box-shadow:0 0 0 2px var(--blue)}
+.c.s{background:var(--ink)}
+.c.x{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.l1{background:var(--cell)}.l2{background:var(--blue)}.l3{box-shadow:inset 0 0 0 1px var(--line)}.l4{background:var(--ink)}
+.ph>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ph label{flex:1 1 220px}
+.ph input{width:100%;min-height:44px;border:0;border-radius:980px;background:var(--alt);padding:0 18px}
+#copy{border:0;border-radius:980px;background:var(--fill);min-height:44px;padding:0 18px;font-weight:500}
+.toast{min-height:1.4em;font-size:14px;color:var(--mute);margin-top:8px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:600;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+summary span{color:var(--mute);font-weight:400;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:12px}
+td,th{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--alt)}
+tr.rest td{color:var(--mute)}
+td.ok{color:var(--blue);font-weight:700}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px 48px;align-items:start}
+.big{font-size:clamp(56px,9vw,88px);font-weight:700;line-height:1;letter-spacing:-.04em}
+.pbar{height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin:16px 0 6px}
+.pbar i{display:block;height:100%;background:var(--blue)}
+.chs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ch{border-radius:10px;background:var(--alt);font-size:14px;font-weight:600;text-align:center;padding:9px 0;position:relative;overflow:hidden}
+.ch i{position:absolute;left:0;bottom:0;height:3px;background:var(--blue)}
+footer{font-size:12px;color:var(--mute);padding:20px 0 40px;background:var(--alt);border-top:1px solid var(--line)}
+@media(max-width:600px){.bible{font-size:19px}.card{padding:22px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}.row{gap:2px}.year{gap:2px}.row b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="bar"><div class="in"><h1 class="brand">Lectio Divina</h1>
+ <div class="nav"><button id="prev" aria-label="Vorheriger Tag">‹</button><button id="today">Heute</button><button id="next" aria-label="Nächster Tag">›</button></div></div></nav>
+<main class="in">
+ <article id="day" aria-live="polite"></article>
+  <div class="player" id="player">
+   <button id="play" aria-pressed="false">Musik starten</button>
+   <label for="snd"><span class="vh">Hintergrundmusik</span>
+    <select id="snd">
+     <option value="pad">Klangteppich</option>
+     <option value="drone">Bordun</option>
+     <option value="bowl">Klangschale</option>
+     <option value="file">Eigene Musik</option>
+    </select></label>
+   <label for="vol"><span class="vh">Lautstärke</span><input id="vol" type="range" min="0" max="100"></label>
+   <label for="file" class="btn" id="pick" hidden>Datei wählen</label>
+   <input type="file" id="file" accept="audio/*" class="vh">
+   <p class="note" id="pstat"></p>
+  </div>
+</main>
+
+<section class="more"><div class="in">
+ <div class="tabs">
+  <button class="tab" data-p="p-year" aria-expanded="false" aria-controls="p-year">Dein Jahr mit Matthäus</button>
+ <section class="panel" id="p-year" hidden>
+  <p>Dreimal durch das ganze Evangelium. Tippe auf einen Tag, um ihn zu öffnen.</p>
+  <div class="set">
+   <label for="mode">Lesetage
+    <select id="mode">
+     <option value="7">Jeden Tag</option>
+     <option value="6">Mo–Sa, sonntags Wochenrückblick</option>
+     <option value="5">Mo–Fr, Wochenende frei</option>
+    </select></label>
+  </div>
+  <div class="year" id="year" aria-label="Jahresübersicht 2027"></div>
+  <div class="legend">
+   <span><i class="l1"></i>Lesetag</span>
+   <span><i class="l2"></i>Erledigt</span>
+   <span><i class="l3"></i>Rückblick / frei</span>
+   <span><i class="l4"></i>Ausgewählt</span>
+  </div>
+ </section>
+  <button class="tab" data-p="p-plan" aria-expanded="false" aria-controls="p-plan">Der ganze Plan</button>
+ <section class="panel" id="p-plan" hidden>
+  <div class="ph">
+   <div>
+    <label for="q"><span class="vh">Suchen</span><input id="q" type="search" placeholder="Suchen, z. B. Bergpredigt oder 5,1"></label>
+    <button id="copy">Plan kopieren</button>
+    <button id="copyall">Alle Notizen kopieren</button>
+   </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div id="months"></div>
+ </section>
+  <button class="tab" data-p="p-prog" aria-expanded="false" aria-controls="p-prog">Fortschritt</button>
+ <section class="panel" id="p-prog" hidden>
+  <div class="pg">
+   <div><div class="big" id="pct">0 %</div>
+    <div class="pbar"><i id="pbar" style="width:0"></i></div>
+    <p id="ptxt" class="note"></p></div>
+   <div><div class="chs" id="chs" aria-label="Kapitel 1 bis 28"></div>
+    <p class="note">Die Linie unter jedem Kapitel zeigt, wie weit es gelesen ist.</p></div>
+  </div>
+ </section>
+ </div>
+</div></section>
+<footer><div class="in">Notizen und Häkchen werden nur in diesem Browser auf diesem Gerät gespeichert. Abschnittseinteilung angelehnt an die gängigen Perikopenüberschriften; Bibeltext: Unrevidierte Elberfelder Bibel (1905).</div></footer>
+
+<script>
+{
+const VC=[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20];
+const OFF=[];let tot=0;VC.forEach((n,i)=>{OFF[i]=tot;tot+=n});
+const TOTAL=tot;
+const ix=(c,v)=>OFF[c-1]+v-1;
+const pos=i=>{let c=0;while(c<27&&OFF[c+1]<=i)c++;return[c+1,i-OFF[c]+1]};
+
+const P=[
+[1,1,"Der Stammbaum Jesu","Welche Menschen gehören zu meiner eigenen Glaubensgeschichte?"],
+[1,18,"Die Geburt Jesu","Josef handelt im Vertrauen, ohne alles zu verstehen. Wo bin ich so gerufen?"],
+[2,1,"Die Huldigung der Sterndeuter","Welcher „Stern“ hat mich zu Christus geführt?"],
+[2,13,"Die Flucht nach Ägypten","Wo erfahre ich Schutz in bedrohlichen Zeiten?"],
+[2,16,"Der Kindermord in Betlehem","Welches Leid möchte ich vor Gott beklagen?"],
+[2,19,"Die Rückkehr nach Nazaret","Wo hat Gott mir einen Ort zum Leben gegeben?"],
+[3,1,"Johannes der Täufer","Wozu ruft mich das Wort „Kehrt um!“ heute?"],
+[3,13,"Die Taufe Jesu","Ich höre: „Du bist mein geliebtes Kind.“ Was löst das in mir aus?"],
+[4,1,"Die Versuchung Jesu","Welche Versuchung kenne ich – und welches Wort hält mich?"],
+[4,12,"Beginn des Wirkens in Galiläa","Wo ist mein „Land im Schatten“, in das Licht fallen soll?"],
+[4,18,"Die Berufung der ersten Jünger","Was müsste ich liegen lassen, um Jesus zu folgen?"],
+[4,23,"Jesus lehrt und heilt","Welche Not bringe ich heute zu ihm?"],
+[5,1,"Die Seligpreisungen","Welche Seligpreisung spricht mich heute an?"],
+[5,13,"Salz der Erde, Licht der Welt","Wo darf mein Licht leuchten?"],
+[5,17,"Jesus und das Gesetz","Was heißt für mich, das Gesetz zu „erfüllen“?"],
+[5,21,"Vom Töten und von der Versöhnung","Mit wem sollte ich mich versöhnen?"],
+[5,27,"Vom Ehebruch und von der Ehescheidung","Wo bin ich zur Treue gerufen?"],
+[5,33,"Vom Schwören","Wo ist mein Ja ein klares Ja?"],
+[5,38,"Von der Vergeltung","Wie kann ich Böses mit Gutem beantworten?"],
+[5,43,"Von der Feindesliebe","Für wen fällt es mir schwer zu beten?"],
+[6,1,"Vom Almosengeben","Tue ich Gutes, um gesehen zu werden?"],
+[6,5,"Vom Beten – das Vaterunser","Welche Bitte des Vaterunsers bete ich heute besonders?"],
+[6,16,"Vom Fasten","Worauf könnte ich verzichten, um frei zu werden für Gott?"],
+[6,19,"Vom Schätzesammeln","Wo ist mein Schatz – und wo mein Herz?"],
+[6,24,"Von der falschen und der rechten Sorge","Was sorgt mich – und was hieße, zuerst das Reich Gottes zu suchen?"],
+[7,1,"Vom Richten","Wo urteile ich vorschnell über andere?"],
+[7,7,"Vom Bitten","Worum möchte ich Gott vertrauensvoll bitten?"],
+[7,12,"Die Goldene Regel und die enge Pforte","Wie möchte ich behandelt werden – und wie handle ich selbst?"],
+[7,15,"Von den falschen Propheten","An welchen Früchten ist mein Leben zu erkennen?"],
+[7,21,"Hören und Tun – das Haus auf dem Fels","Worauf baue ich mein Haus?"],
+[8,1,"Die Heilung eines Aussätzigen","„Wenn du willst …“ Wie spreche ich mit Jesus über meine Wunden?"],
+[8,5,"Der Hauptmann von Kafarnaum","„Sprich nur ein Wort.“ Welches Wort brauche ich?"],
+[8,14,"Heilungen in Kafarnaum","Wem kann ich heute dienen wie die Schwiegermutter des Petrus?"],
+[8,18,"Von der Nachfolge","Was hält mich zurück?"],
+[8,23,"Der Sturm auf dem See","Welcher Sturm tobt in mir? Wo schläft Jesus in meinem Boot?"],
+[8,28,"Die Besessenen von Gadara","Wovon möchte ich befreit werden?"],
+[9,1,"Die Heilung eines Gelähmten","Wer trägt mich – und wen trage ich?"],
+[9,9,"Die Berufung des Matthäus","Jesus sieht Matthäus an. Wie sieht er mich?"],
+[9,14,"Die Frage nach dem Fasten","Was ist bei mir „neuer Wein“?"],
+[9,18,"Die Tochter des Jaïrus und die kranke Frau","Wo strecke ich die Hand nach dem Saum seines Gewandes aus?"],
+[9,27,"Heilung von Blinden und einem Stummen","Wo bin ich blind oder stumm geworden?"],
+[9,35,"Die Ernte ist groß","Wo sehe ich Menschen, die müde und erschöpft sind?"],
+[10,1,"Die Wahl der Zwölf","Gott ruft mit Namen. Was bedeutet Berufung für mich?"],
+[10,5,"Die Aussendung","Was nehme ich mit – und was lasse ich zurück?"],
+[10,16,"Die Jünger in Bedrängnis","Wo brauche ich Mut zum Bekenntnis?"],
+[10,26,"Fürchtet euch nicht","Welche Angst lege ich heute in Gottes Hand?"],
+[10,34,"Nachfolge und Kreuz","Was bedeutet es für mich, mein Kreuz auf mich zu nehmen?"],
+[11,1,"Die Frage des Täufers","Wo zweifle ich – und was antwortet Jesus?"],
+[11,7,"Jesu Zeugnis über Johannes","Was suche ich eigentlich, wenn ich „hinausgehe“?"],
+[11,20,"Weherufe über Städte in Galiläa","Wo habe ich Gottes Wirken übersehen?"],
+[11,25,"Der Jubelruf – Kommt alle zu mir","Welche Last darf ich heute ablegen?"],
+[12,1,"Das Ährenraufen am Sabbat","Was heißt „Barmherzigkeit will ich, nicht Opfer“ für mich?"],
+[12,9,"Heilung am Sabbat","Wo halte ich mich an Regeln fest, wo Liebe gefragt ist?"],
+[12,15,"Der Knecht Gottes","Das geknickte Rohr bricht er nicht. Wo bin ich geknickt?"],
+[12,22,"Jesus und Beelzebul","Sammle ich mit ihm – oder zerstreue ich?"],
+[12,33,"Vom Baum und seinen Früchten","Wovon ist mein Herz voll?"],
+[12,38,"Das Zeichen des Jona","Welches Zeichen erwarte ich von Gott?"],
+[12,46,"Die wahren Verwandten Jesu","Wer ist für mich Bruder, Schwester, Mutter?"],
+[13,1,"Das Gleichnis vom Sämann","Welcher Boden bin ich heute?"],
+[13,10,"Warum Jesus in Gleichnissen redet","Was möchte ich mit offenen Ohren hören?"],
+[13,18,"Die Deutung des Sämann-Gleichnisses","Was erstickt das Wort in mir?"],
+[13,24,"Das Unkraut unter dem Weizen","Wo muss ich Geduld haben mit dem Unfertigen?"],
+[13,31,"Senfkorn und Sauerteig","Wo wächst in mir Kleines zu Großem?"],
+[13,34,"Die Deutung des Unkraut-Gleichnisses","Was soll in mir leuchten wie die Sonne?"],
+[13,44,"Schatz, Perle und Netz","Wofür würde ich alles geben?"],
+[13,53,"Ablehnung in Nazaret","Wo traue ich Gott im Vertrauten nichts zu?"],
+[14,1,"Der Tod des Täufers","Wo schweige ich aus Menschenfurcht?"],
+[14,13,"Die Speisung der Fünftausend","„Gebt ihr ihnen zu essen.“ Was habe ich zu geben?"],
+[14,22,"Jesus geht auf dem Wasser","Wo höre ich „Komm!“ – und wo drohe ich zu versinken?"],
+[14,34,"Heilungen in Gennesaret","Wen bringe ich heute im Gebet zu Jesus?"],
+[15,1,"Rein und unrein","Was kommt aus meinem Herzen?"],
+[15,21,"Die kanaanäische Frau","Wofür bitte ich beharrlich?"],
+[15,29,"Die Speisung der Viertausend","Wofür bin ich heute dankbar?"],
+[16,1,"Zeichen der Zeit und Sauerteig","Welche Zeichen der Zeit erkenne ich?"],
+[16,13,"Das Bekenntnis des Petrus","„Für wen haltet ihr mich?“ Was ist meine Antwort heute?"],
+[16,21,"Leidensankündigung und Nachfolge","Was heißt es, mein Leben zu verlieren, um es zu gewinnen?"],
+[17,1,"Die Verklärung Jesu","Wann durfte ich Gottes Herrlichkeit ahnen?"],
+[17,14,"Die Heilung eines Knaben","Wie groß ist mein Senfkorn-Glaube?"],
+[17,22,"Zweite Leidensankündigung, Tempelsteuer","Wie gehe ich mit meinen Pflichten um?"],
+[18,1,"Wer ist der Größte?","Wo darf ich klein werden wie ein Kind?"],
+[18,6,"Warnung vor der Verführung","Wo bin ich anderen ein Stolperstein?"],
+[18,10,"Das verlorene Schaf","Wann hat Gott mich gesucht?"],
+[18,15,"Zurechtweisung und gemeinsames Gebet","Wo sind zwei oder drei in seinem Namen versammelt?"],
+[18,21,"Der unbarmherzige Knecht","Wem soll ich vergeben?"],
+[19,1,"Von Ehe und Ehelosigkeit","Wie lebe ich Treue in meinem Stand?"],
+[19,13,"Die Segnung der Kinder","Lasse ich mich segnen wie ein Kind?"],
+[19,16,"Der reiche junge Mann","Was fehlt mir noch?"],
+[19,23,"Vom Lohn der Nachfolge","Was habe ich für Jesus verlassen – und was empfangen?"],
+[20,1,"Die Arbeiter im Weinberg","Wie reagiere ich auf Gottes Großzügigkeit gegenüber anderen?"],
+[20,17,"Leidensankündigung und die Bitte der Zebedäussöhne","Wo will ich groß sein – und wo dienen?"],
+[20,29,"Zwei Blinde bei Jericho","„Was soll ich dir tun?“ Was antworte ich?"],
+[21,1,"Der Einzug in Jerusalem","Wie empfange ich den König, der sanftmütig kommt?"],
+[21,12,"Die Tempelreinigung","Was muss im Tempel meines Herzens gereinigt werden?"],
+[21,18,"Der Feigenbaum","Wo trägt mein Glaube Frucht?"],
+[21,23,"Die Frage nach der Vollmacht","Wessen Autorität erkenne ich an?"],
+[21,28,"Die ungleichen Söhne","Wo sage ich Ja und tue Nein – oder umgekehrt?"],
+[21,33,"Die bösen Winzer","Was mache ich mit dem Weinberg, der mir anvertraut ist?"],
+[22,1,"Das königliche Hochzeitsmahl","Welches „Festgewand“ brauche ich?"],
+[22,15,"Die Frage nach der Steuer","Was gebe ich Gott, was Gottes ist?"],
+[22,23,"Die Frage nach der Auferstehung","Was bedeutet mir: Er ist ein Gott der Lebenden?"],
+[22,34,"Das wichtigste Gebot","Wie liebe ich heute Gott, den Nächsten und mich selbst?"],
+[22,41,"Wessen Sohn ist der Messias?","Wer ist Jesus für mich?"],
+[23,1,"Worte gegen Heuchelei","Wo klaffen bei mir Reden und Tun auseinander?"],
+[23,13,"Die Weherufe","Was ist für mich „das Wichtigste im Gesetz“?"],
+[23,37,"Klage über Jerusalem","Wie die Henne ihre Küken: Darf ich mich bergen lassen?"],
+[24,1,"Der Anfang der Wehen","Was trägt mich, wenn vieles wankt?"],
+[24,15,"Die große Not","Wo brauche ich Standhaftigkeit?"],
+[24,29,"Das Kommen des Menschensohnes","Woran erkenne ich, dass er nahe ist?"],
+[24,36,"Seid wachsam","Wie bleibe ich innerlich wach?"],
+[24,45,"Der treue und der schlechte Knecht","Wem soll ich heute „zur rechten Zeit“ geben, was er braucht?"],
+[25,1,"Die klugen und die törichten Jungfrauen","Womit fülle ich mein Öl?"],
+[25,14,"Das Gleichnis von den Talenten","Welche Talente hat Gott mir anvertraut?"],
+[25,31,"Das Weltgericht","In wem begegnet mir Christus heute?"],
+[26,1,"Todesbeschluss und Salbung in Betanien","Was ist mein „kostbares Öl“ für Jesus?"],
+[26,14,"Verrat und Vorbereitung des Paschamahls","„Bin ich es, Herr?“"],
+[26,26,"Das Abendmahl","Was bedeutet mir: „Das ist mein Leib“?"],
+[26,30,"Ankündigung der Verleugnung","Wo überschätze ich mich?"],
+[26,36,"Getsemani","„Nicht wie ich will.“ Was lege ich in Gottes Willen?"],
+[26,47,"Die Gefangennahme","Wie antworte ich auf Gewalt?"],
+[26,57,"Jesus vor dem Hohen Rat","Jesus schweigt. Was sagt mir sein Schweigen?"],
+[26,69,"Die Verleugnung des Petrus","Wo habe ich ihn verleugnet – und wo darf ich weinen?"],
+[27,1,"Jesus vor Pilatus geführt, das Ende des Judas","Glaube ich an Vergebung, auch wenn ich versagt habe?"],
+[27,11,"Jesus vor Pilatus","Wen „wähle“ ich – Barabbas oder Jesus?"],
+[27,27,"Die Verspottung","Wo wird heute Menschenwürde verspottet?"],
+[27,32,"Die Kreuzigung","Wo stehe ich unter dem Kreuz?"],
+[27,45,"Der Tod Jesu","„Mein Gott, warum …?“ Welche Klage bringe ich vor ihn?"],
+[27,57,"Das Begräbnis","Wo erlebe ich die Stille des Karsamstags?"],
+[28,1,"Die Botschaft vom leeren Grab","„Fürchtet euch nicht.“ Wo darf in mir Ostern werden?"],
+[28,11,"Der Betrug der Hohenpriester","Welchen Erklärungen glaube ich lieber als der Auferstehung?"],
+[28,16,"Der Auftrag des Auferstandenen","„Ich bin bei euch alle Tage.“ Was heißt das heute für mich?"]
+].map((p,i,a)=>({a:ix(p[0],p[1]),t:p[2],q:p[3]}));
+P.forEach((p,i)=>{p.b=i<P.length-1?P[i+1].a-1:TOTAL-1;p.len=p.b-p.a+1});
+
+const MED=["Welches Wort ist dir beim zweiten Lesen hängen geblieben? Sprich es dir einige Male langsam vor.","Stell dir die Szene vor: Wo stehst du? Was siehst, hörst, riechst du?","Mit welcher Person im Text fühlst du dich verbunden – und warum?","Was überrascht oder stört dich an diesem Abschnitt?","Was sagt der Text über Gott – und was über dich?","Wenn Jesus dir diesen Satz heute persönlich sagt: Wie klingt er?","Was in deinem Leben berührt dieser Abschnitt gerade?"];
+const ORA=["Danke Gott für das, was dich heute im Text berührt hat.","Sprich mit Jesus wie mit einem Freund über deine Frage.","Bring eine Bitte vor Gott – für dich oder für einen anderen Menschen.","Wenn dich etwas beunruhigt: Sag es Gott offen, auch als Klage.","Mach dein Wort zu einem kurzen Gebetsruf und wiederhole ihn.","Bete für einen Menschen, der dir beim Lesen in den Sinn kam.","Schließ mit dem Vaterunser und lass dein Wort mitklingen."];
+const CON=["Sitz drei bis fünf Minuten in Stille. Wenn Gedanken kommen, kehr sanft zu deinem Wort zurück.","Atme ruhig. Beim Einatmen: „Herr“, beim Ausatmen: dein Wort.","Lass alle Worte los. Du bist da, Gott ist da. Das genügt.","Stell dir vor, du sitzt mit Jesus schweigend am Seeufer.","Spüre deinen Atem und vertraue dich Gottes Gegenwart an.","Verweile still bei dem Bild, das dir aus dem Text geblieben ist.","Bleib einige Minuten in dankbarer Stille."];
+const ACT=["Schreib dein Wort auf einen Zettel und trag es durch den Tag.","Was ist heute ein kleiner, konkreter Schritt aus diesem Text?","Erzähl heute jemandem von einem Gedanken aus deiner Lesung.","Denk am Abend zurück: Wo ist mir mein Wort heute begegnet?","Tu heute einem Menschen etwas Gutes – im Geist des Textes.","Nimm dir heute eine Minute Stille mitten im Alltag.","Lass das Wort heute ein Gespräch oder eine Entscheidung prägen."];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="mt2027-v1";
+let S={mode:"7",passes:"1",tr:"ELB",snd:"pad",vol:50,days:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s,days:s.days||{}}}catch(e){}
+S.passes="3";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const fmt=d=>d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const fmtS=d=>d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"});
+
+function refOf(a,b){const[c1,v1]=pos(a),[c2,v2]=pos(b);
+ if(a===b)return c1+","+v1;
+ return c1===c2?c1+","+v1+"–"+v2:c1+","+v1+"–"+c2+","+v2}
+
+function segment(n){
+ const out=[];
+ if(n>=P.length){
+  const k=P.map(()=>1);let sum=P.length;
+  while(sum<n){let best=-1,bv=-1;P.forEach((p,i)=>{if(k[i]<p.len){const v=p.len/k[i];if(v>bv){bv=v;best=i}}});if(best<0)break;k[best]++;sum++}
+  P.forEach((p,i)=>{let a=p.a;for(let j=0;j<k[i];j++){const sz=Math.floor(p.len/k[i])+(j<p.len%k[i]?1:0);out.push({a,b:a+sz-1,ps:[i],part:j+1,parts:k[i]});a+=sz}});
+ }else{
+  let last=0,start=0;
+  for(let j=1;j<=n;j++){
+   let end;
+   if(j===n)end=P.length;
+   else{const target=j*TOTAL/n;let best=last+1,bd=1e9;
+    for(let i=last+1;i<=P.length-(n-j);i++){const d=Math.abs(P[i].a-target);if(d<bd){bd=d;best=i}}
+    end=best}
+   const ps=[];for(let i=start;i<end;i++)ps.push(i);
+   out.push({a:P[start].a,b:P[end-1].b,ps,part:1,parts:1});start=last=end}
+ }
+ return out}
+
+let PLAN=[],READ=[];
+function build(){
+ PLAN=[];READ=[];
+ for(let i=0;i<365;i++){const d=new Date(2027,0,1+i),w=d.getDay();
+  const r=S.mode==="7"||(S.mode==="6"&&w!==0)||(S.mode==="5"&&w>0&&w<6);
+  const e={i,d,k:dkey(d),r};PLAN.push(e);if(r)READ.push(e)}
+ const np=+S.passes,N=READ.length;let at=0;
+ for(let p=0;p<np;p++){const n=Math.floor(N/np)+(p<N%np?1:0);
+  segment(n).forEach(u=>{Object.assign(READ[at],u,{pass:p+1,ri:at});at++})}
+}
+
+const now=new Date();
+const todayK=dkey(now);
+let sel=now.getFullYear()===2027?Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2027,0,1))/864e5):0;
+try{const h=decodeURIComponent(location.hash.slice(1));const m=/^tag-(\d+)$/.exec(h);if(m&&+m[1]>=1&&+m[1]<=365)sel=+m[1]-1}catch(e){}
+
+const st=k=>S.days[k]||{};
+function setDay(k,patch){S.days[k]={...st(k),...patch};save()}
+
+function title(e){return e.ps.map(i=>P[i].t).join(" · ")+(e.parts>1?" (Teil "+e.part+" von "+e.parts+")":"")}
+
+let TXT=null;
+function bibleHTML(e){
+ if(TXT===null)return '<p class="note">Bibeltext wird geladen …</p>';
+ if(!TXT)return '<p class="note">Der Bibeltext konnte nicht geladen werden. Nutze den Link oben.</p>';
+ const [c0]=pos(e.a),[c1]=pos(e.b);let h='',pc=0;
+ for(let v=e.a;v<=e.b;v++){const [c,vv]=pos(v);
+  if(c!==pc){if(pc)h+='</p>';if(c0!==c1)h+='<div class="kap">Kapitel '+c+'</div>';h+='<p>';pc=c}
+  h+='<sup>'+vv+'</sup>'+esc((TXT[c-1]||[])[vv-1]||"")+' '}
+ return h+'</p>'}
+function renderYear(){
+ let h="";
+ for(let m=0;m<12;m++){h+='<div class="row"><b>'+MON[m].slice(0,3)+'</b>';
+  const dim=new Date(2027,m+1,0).getDate();
+  for(let d=1;d<=31;d++){
+   if(d>dim){h+='<span class="c x"></span>';continue}
+   const i=Math.round((new Date(2027,m,d)-new Date(2027,0,1))/864e5),e=PLAN[i];
+   const cl="c"+(e.r?"":" r")+(e.r&&st(e.k).done?" d":"")+(e.k===todayK?" t":"")+(i===sel?" s":"");
+   const lab=fmtS(e.d)+": "+(e.r?"Mt "+refOf(e.a,e.b):"Rückblick / frei");
+   h+='<button class="'+cl+'" data-i="'+i+'" title="'+esc(lab)+'" aria-label="'+esc(lab)+'"></button>'}
+  h+='</div>'}
+ $("year").innerHTML=h}
+
+function renderDay(){
+ const e=PLAN[sel],s=st(e.k);
+ const meta=[esc(fmt(e.d))+(e.k===todayK?" · Heute":"")];
+ if(e.r)meta.push("Durchgang "+e.pass+" von 3");
+ let h='<header class="hero"><p class="date">'+meta.join(" · ")+'</p>';
+ const soon=(now<new Date(2027,0,1)&&sel===0)?(()=>{const dd=Math.ceil((new Date(2027,0,1)-now)/864e5);return '<p class="note">Der Plan beginnt in '+dd+(dd===1?" Tag":" Tagen")+'.</p>'})():'';
+ const card=(k,t,body,w)=>'<section class="card'+(w?" wide":"")+'"><p class="k">'+k+'</p><h3>'+t+'</h3>'+body+'</section>';
+ if(e.r){
+  const p0=P[e.ps[0]];
+  const m=MED[e.i%7],o=ORA[e.i%7],c=CON[(e.i+3)%7],a=ACT[(e.i+5)%7];
+  h+='<h2 class="ref">Matthäus '+esc(refOf(e.a,e.b))+'</h2><p class="ttl">'+esc(title(e))+'</p>'+soon+'</header>';
+  h+='<div class="bible" id="bible">'+bibleHTML(e)+'</div><div id="pslot"></div>';
+  h+='<section class="steps"><div class="in"><h2>Lectio divina.</h2><div class="grid">'+
+   card("Lectio","Lesen.",'<p>Lies den Abschnitt zweimal langsam, gern halblaut. Achte beim zweiten Mal auf ein Wort, das dich anspricht.</p>')+
+   card("Meditatio","Nachsinnen.",'<p class="q">'+esc(p0.q)+'</p><p class="sub">'+esc(m)+'</p>',1)+
+   card("Oratio","Beten.",'<p>'+esc(o)+'</p>')+
+   card("Contemplatio","Verweilen.",'<p>'+esc(c)+'</p>')+
+   card("Actio","Tun.",'<p>'+esc(a)+'</p>')+'</div></div></section>';
+ }else{
+  const wk=[];for(let j=sel-1;j>=0&&j>=sel-6;j--)if(PLAN[j].r)wk.unshift(PLAN[j]);
+  h+='<h2 class="ref">'+(S.mode==="6"?"Wochenrückblick":"Ruhetag")+'</h2><p class="ttl">Kein neuer Abschnitt. Zeit, nachzuklingen.</p>'+soon+'</header><div id="pslot"></div>';
+  h+='<section class="steps"><div class="in"><div class="grid two">'+
+   card("Rückblick","Zurückschauen.",'<p>Lies deine Worte der Woche noch einmal. Welches davon ist geblieben?</p>'+
+   (wk.length?'<ul class="week">'+wk.map(w=>'<li><b>'+esc(fmtS(w.d))+' · Mt '+esc(refOf(w.a,w.b))+'</b>'+(st(w.k).word?'„'+esc(st(w.k).word)+'“':'<span class="note">kein Wort notiert</span>')+'</li>').join("")+'</ul>':''),1)+
+   card("Dank","Danken.",'<p>Danke Gott für eine Begegnung, ein Wort oder einen Menschen dieser Woche.</p>')+
+   card("Ruhe","Nachholen.",'<p>Ist ein Tag liegen geblieben? Heute ist Zeit dafür, ohne schlechtes Gewissen.</p>')+'</div></div></section>';
+ }
+ h+='<div class="journal"><h2>Dein Wort für heute.</h2><label for="word">Mein Wort<input id="word" value="'+esc(s.word||"")+'" placeholder="Ein Wort oder Satz aus dem Text"></label>'+
+  '<label for="note">Notizen<textarea id="note" placeholder="Was hat mich bewegt?">'+esc(s.note||"")+'</textarea></label>'+
+  (e.r?'<label class="done" for="done"><input type="checkbox" id="done"'+(s.done?" checked":"")+'> Gelesen und gebetet</label>':'')+'<div class="share"><button id="cpy">Für Apple Notizen kopieren</button><p class="note" id="cmsg"></p></div></div>';
+ const pl=$("player");pl.remove();
+ $("day").innerHTML=h;
+ $("pslot").replaceWith(pl);
+ $("word").oninput=ev=>setDay(e.k,{word:ev.target.value});
+ $("note").oninput=ev=>setDay(e.k,{note:ev.target.value});
+ $("cpy").onclick=async()=>{$("cmsg").textContent=await clip(entryText(e))?"Kopiert. Öffne Notizen und füge den Text ein.":"Kopieren wurde vom Browser blockiert."};
+ if(e.r)$("done").onchange=ev=>{setDay(e.k,{done:ev.target.checked,ref:refOf(e.a,e.b)});renderYear();renderStats();renderMonths()};
+}
+
+function renderStats(){
+ const d=READ.filter(e=>st(e.k).done).length,pc=READ.length?Math.round(d/READ.length*100):0;
+ $("pct").textContent=pc+" %";$("pbar").style.width=pc+"%";
+ $("ptxt").textContent=d+" von "+READ.length+" Lesetagen erledigt · "+(S.passes==="1"?"ein Durchgang":S.passes+" Durchgänge")+" durch alle 28 Kapitel";
+ const cv=VC.map(()=>0);
+ READ.forEach(e=>{if(st(e.k).done)for(let v=e.a;v<=e.b;v++)cv[pos(v)[0]-1]++});
+ const np=+S.passes;
+ $("chs").innerHTML=VC.map((n,i)=>{const f=Math.min(100,Math.round(cv[i]/(n*np)*100));return '<div class="ch" title="Kapitel '+(i+1)+': '+f+' %">'+(i+1)+'<i style="width:'+f+'%"></i></div>'}).join("");
+}
+
+function renderMonths(){
+ const q=$("q").value.trim().toLowerCase();
+ const curM=PLAN[sel].d.getMonth();
+ let h="";
+ for(let m=0;m<12;m++){
+  const rows=PLAN.filter(e=>e.d.getMonth()===m).filter(e=>!q||(e.r&&("mt "+refOf(e.a,e.b)+" "+title(e)+" "+P[e.ps[0]].q).toLowerCase().includes(q)));
+  if(q&&!rows.length)continue;
+  const rd=rows.filter(e=>e.r),dn=rd.filter(e=>st(e.k).done).length;
+  const span=rd.length?"Mt "+refOf(rd[0].a,rd[rd.length-1].b):"";
+  h+='<details'+(q||m===curM?" open":"")+'><summary>'+MON[m]+' 2027<span>'+esc(span)+(rd.length?" · "+dn+"/"+rd.length:"")+'</span></summary>'+
+   '<div class="scroll"><table class="stack"><thead><tr><th>Datum</th><th>Stelle</th><th>Abschnitt</th><th>Erledigt</th></tr></thead><tbody>'+
+   rows.map(e=>e.r?'<tr class="go" data-i="'+e.i+'"><td>'+esc(fmtS(e.d))+'</td><td>Mt '+esc(refOf(e.a,e.b))+'</td><td>'+esc(title(e))+'</td><td class="ok">'+(st(e.k).done?"✓":"")+'</td></tr>'
+    :'<tr class="rest go" data-i="'+e.i+'"><td>'+esc(fmtS(e.d))+'</td><td>–</td><td>'+(S.mode==="6"?"Wochenrückblick":"frei")+'</td><td></td></tr>').join("")+
+   '</tbody></table></div></details>'}
+ $("months").innerHTML=h||'<p>Nichts gefunden.</p>';
+}
+
+function go(i){sel=Math.max(0,Math.min(364,i));try{history.replaceState(null,"","#tag-"+(sel+1))}catch(e){}renderYear();renderDay()}
+function all(){build();renderYear();renderDay();renderStats();renderMonths()}
+
+$("prev").onclick=()=>go(sel-1);$("next").onclick=()=>go(sel+1);
+$("today").onclick=()=>go(now.getFullYear()===2027?Math.round((new Date(2027,now.getMonth(),now.getDate())-new Date(2027,0,1))/864e5):0);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{const open=b.getAttribute("aria-expanded")!=="true";
+ document.querySelectorAll(".tab").forEach(x=>{x.setAttribute("aria-expanded","false");$(x.dataset.p).hidden=true});
+ if(open){b.setAttribute("aria-expanded","true");$(b.dataset.p).hidden=false}});
+["mode"].forEach(id=>{$(id).value=S[id];$(id).onchange=ev=>{S[id]=ev.target.value;save();all()}});
+$("year").onclick=ev=>{const b=ev.target.closest("[data-i]");if(b){go(+b.dataset.i);$("day").scrollIntoView({behavior:"smooth",block:"start"})}};
+$("months").onclick=ev=>{const r=ev.target.closest("tr[data-i]");if(r){go(+r.dataset.i);$("day").scrollIntoView({behavior:"smooth",block:"start"})}};
+$("q").oninput=renderMonths;
+function entryText(e){const s=st(e.k),L=[];
+ if(e.r){L.push("Matthäus "+refOf(e.a,e.b)+" – "+title(e));L.push(fmt(e.d));L.push("");L.push("Frage: "+P[e.ps[0]].q)}
+ else{L.push((S.mode==="6"?"Wochenrückblick":"Ruhetag")+" – "+fmt(e.d));L.push("")}
+ L.push("Mein Wort: "+(s.word||""));if(s.note){L.push("");L.push(s.note)}
+ return L.join("\n")}
+async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+ try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(x){return false}}}
+$("copyall").onclick=async()=>{
+ const ent=PLAN.filter(e=>st(e.k).word||st(e.k).note);
+ if(!ent.length){$("toast").textContent="Noch keine Notizen vorhanden.";return}
+ const t="Lectio Divina 27 – Meine Notizen\n\n"+ent.map(entryText).join("\n\n———\n\n");
+ $("toast").textContent=await clip(t)?ent.length+(ent.length===1?" Eintrag":" Einträge")+" kopiert. Öffne Notizen und füge den Text ein.":"Kopieren wurde vom Browser blockiert."};
+$("copy").onclick=async()=>{
+ const t="Lectio Divina 27 – Leseplan Matthäus\n\n"+PLAN.map(e=>e.k+"\t"+(e.r?"Mt "+refOf(e.a,e.b)+"\t"+title(e):(S.mode==="6"?"Wochenrückblick":"frei"))).join("\n");
+ try{await navigator.clipboard.writeText(t);$("toast").textContent="Plan als Text kopiert – z. B. in eine Tabelle oder Notiz einfügen."}
+ catch(e){$("toast").textContent="Kopieren wurde vom Browser blockiert."}};
+window.addEventListener("hashchange",()=>{const m=/^#tag-(\d+)$/.exec(location.hash);if(m)go(+m[1]-1)});
+
+/* Hintergrundmusik: im Browser erzeugt (Web Audio) oder eigene Datei */
+let AC=null,MG=null,BUS=null,timers=[],live=[],playing=false,aud=null,furl=null,step=0;
+const mtof=m=>440*2**((m-69)/12);
+const vol=()=>(S.vol/100)**1.5;
+function initAC(){
+ if(AC)return;
+ AC=new(window.AudioContext||window.webkitAudioContext)();
+ MG=AC.createGain();MG.gain.value=0;
+ const comp=AC.createDynamicsCompressor();MG.connect(comp);comp.connect(AC.destination);
+ const sr=AC.sampleRate,len=sr*5,buf=AC.createBuffer(2,len,sr);
+ for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len)**3}
+ const rev=AC.createConvolver();rev.buffer=buf;
+ const wet=AC.createGain();wet.gain.value=.7;rev.connect(wet);wet.connect(MG);
+ const dry=AC.createGain();dry.gain.value=.5;dry.connect(MG);
+ BUS=AC.createGain();BUS.connect(dry);BUS.connect(rev);
+}
+function note(f,t,dur,peak){
+ const g=AC.createGain(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;
+ lp.connect(g);g.connect(BUS);
+ const att=Math.min(4,dur/3);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);
+ g.gain.setValueAtTime(peak,t+dur-att);g.gain.linearRampToValueAtTime(0,t+dur);
+ [["sine",1],["triangle",1.004]].forEach(([ty,d])=>{const o=AC.createOscillator();o.type=ty;o.frequency.value=f*d;o.connect(lp);o.start(t);o.stop(t+dur+.1)});
+}
+function bell(f,t){
+ [[1,1],[2.76,.45],[5.4,.2],[8.9,.08]].forEach(([r,a],i)=>{
+  const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*r;o.connect(g);g.connect(BUS);
+  const len=9/(i+1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07*a,t+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o.stop(t+len+.1)});
+}
+function hold(f,peak,type){
+ const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();
+ o.type=type||"sine";o.frequency.value=f;lp.type="lowpass";lp.frequency.value=700;
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.04+Math.random()*.05;lg.gain.value=peak*.35;
+ lfo.connect(lg);lg.connect(g.gain);
+ o.connect(lp);lp.connect(g);g.connect(BUS);
+ const t=AC.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+5);
+ o.start();lfo.start();live.push(o,lfo);
+}
+const CH=[[50,57,62,65,69],[46,53,62,65,70],[53,60,65,69,72],[48,55,64,67,72]];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function padStep(){
+ if(!playing)return;
+ const t=AC.currentTime+.05;CH[step++%CH.length].forEach(m=>note(mtof(m),t,15,.04));
+ if(Math.random()<.7)note(mtof(pick([74,76,77,79,81])),t+3+Math.random()*4,7,.016);
+ timers.push(setTimeout(padStep,11500));
+}
+function bowlStep(){
+ if(!playing)return;
+ bell(mtof(pick([62,64,69,71,74])),AC.currentTime+.05);
+ timers.push(setTimeout(bowlStep,7000+Math.random()*6000));
+}
+function setPlayUI(){$("play").textContent=playing?"Musik stoppen":"Musik starten";$("play").classList.toggle("on",playing);$("play").setAttribute("aria-pressed",String(playing))}
+async function startMusic(){
+ if(S.snd==="file"){
+  if(!furl){$("pstat").textContent="Bitte zuerst über „Datei wählen“ ein Musikstück auf deinem Gerät aussuchen.";return}
+  if(!aud){aud=new Audio(furl);aud.loop=true}
+  aud.volume=S.vol/100;
+  try{await aud.play();playing=true}catch(e){$("pstat").textContent="Die Datei konnte nicht abgespielt werden."}
+  setPlayUI();return}
+ try{initAC();await AC.resume()}catch(e){$("pstat").textContent="Dein Browser erlaubt hier leider keine Audiowiedergabe.";return}
+ playing=true;step=0;
+ const t=AC.currentTime;MG.gain.cancelScheduledValues(t);MG.gain.setValueAtTime(MG.gain.value,t);MG.gain.linearRampToValueAtTime(vol(),t+2);
+ if(S.snd==="pad")padStep();
+ if(S.snd==="drone"){hold(mtof(38),.16);hold(mtof(45),.08);hold(mtof(50),.06,"triangle");hold(mtof(57),.025)}
+ if(S.snd==="bowl"){hold(mtof(38),.07);hold(mtof(45),.035);bowlStep()}
+ $("pstat").textContent="Tipp: Auf dem iPhone muss der Stumm-Schalter aus sein, sonst bleibt es still.";
+ setPlayUI();
+}
+function stopMusic(){
+ playing=false;timers.forEach(clearTimeout);timers=[];
+ if(aud)aud.pause();
+ if(AC){const t=AC.currentTime;MG.gain.cancelScheduledValues(t);MG.gain.setValueAtTime(MG.gain.value,t);MG.gain.linearRampToValueAtTime(0,t+1.5);
+  const L=live;live=[];setTimeout(()=>L.forEach(n=>{try{n.stop()}catch(e){}}),1600)}
+ setPlayUI();
+}
+$("snd").value=S.snd;$("vol").value=S.vol;$("pick").hidden=S.snd!=="file";
+$("play").onclick=()=>playing?stopMusic():startMusic();
+$("snd").onchange=ev=>{const was=playing;if(was)stopMusic();S.snd=ev.target.value;save();$("pick").hidden=S.snd!=="file";
+ if(was)setTimeout(startMusic,S.snd==="file"?0:1700)};
+$("vol").oninput=ev=>{S.vol=+ev.target.value;save();
+ if(aud)aud.volume=S.vol/100;
+ if(AC&&playing&&S.snd!=="file")MG.gain.setTargetAtTime(vol(),AC.currentTime,.2)};
+$("file").onchange=ev=>{const f=ev.target.files[0];if(!f)return;
+ const was=playing;if(was)stopMusic();
+ if(furl)URL.revokeObjectURL(furl);furl=URL.createObjectURL(f);aud=null;
+ $("pstat").textContent="Ausgewählt: "+f.name+". Die Datei bleibt auf deinem Gerät und muss nach dem Neuladen erneut gewählt werden.";
+ startMusic()};
+
+
+all();
+fetch("mt.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TXT=j}).catch(()=>{TXT=false}).finally(()=>{if(PLAN[sel].r)$("bible").innerHTML=bibleHTML(PLAN[sel])});
+}
+</script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
